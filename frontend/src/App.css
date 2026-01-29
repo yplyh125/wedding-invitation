@@ -1,42 +1,515 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+/* 모바일 청첩장 최적화 레이아웃 */
+
+.invitation-container {
+  width: 100%;
+  max-width: 500px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 20px auto;
+  font-size: 16px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 날짜 섹션 */
+.invitation-date-section {
+  background: linear-gradient(135deg, #f5e6d3 0%, #e8d4c4 100%);
+  padding: 40px 20px;
+  text-align: center;
+  border-bottom: 10px solid #d4a574;
+}
+
+.invitation-date-section h2 {
+  margin: 0;
+  color: #5a4a42;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* 사진 섹션 */
+.invitation-image-section {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #f9f9f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.invitation-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e8e8e8 0%, #f5f5f5 100%);
+}
+
+.invitation-image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 메인 콘텐츠 섹션 */
+.invitation-main {
+  padding: 30px 20px;
+  color: #555;
+  line-height: 1.8;
+}
+
+/* 신랑신부 이름 */
+.invitation-couple h2 {
+  margin: 0 0 25px 0;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 600;
+  color: #5a4a42;
+  letter-spacing: 0.5px;
+}
+
+.invitation-couple .divider {
+  color: #d4a574;
+  margin: 0 10px;
+}
+
+/* 상세 정보 섹션 */
+.invitation-details {
+  margin: 25px 0;
+  padding: 20px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.detail-item {
+  margin-bottom: 20px;
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.detail-item:last-child {
+  margin-bottom: 0;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+.detail-item .label {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.detail-item .content {
+  margin: 0;
+  font-size: 15px;
+  color: #5a4a42;
+  line-height: 1.6;
+}
+
+/* 꽃 아이콘 */
+.invitation-flower-icon {
+  text-align: center;
+  font-size: 48px;
+  margin: 25px 0;
+}
+
+/* 메시지 섹션 */
+.invitation-message {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.invitation-message p {
+  margin: 0;
+  font-size: 16px;
+  color: #5a4a42;
+  line-height: 1.8;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* 포엠 블록: 메시지 + 시를 하나로 묶어 가운데 정렬 */
+.invitation-poem-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  padding: 10px 20px;
+}
+
+.invitation-poem p {
+  margin: 0;
+  font-size: 15px;
+  color: #5a4a42;
+  line-height: 1.8;
+}
+
+.invitation-poem .poet {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #999;
+  font-style: italic;
+}
+
+/* 가족 사진 및 캡션 */
+.invitation-family-photo {
+  display: flex;
+  justify-content: center;
+  padding: 18px 0;
+}
+.invitation-family-photo img {
+  width: 90%;
+  max-width: 360px;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.invitation-family-caption {
+  text-align: center;
+  margin-top: 10px;
+  color: #5a4a42;
+}
+.family-line {
+  margin: 6px 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* 액션 버튼 */
+.invitation-action {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0 30px 0;
+}
+.contact-button {
+  background: #5a4a42;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(90,74,66,0.15);
+}
+.contact-button:hover {
+  background: #735a50;
+}
+
+@media (max-width: 480px) {
+  .invitation-family-photo img {
+    width: 100%;
+    border-radius: 8px;
   }
-  to {
-    transform: rotate(360deg);
+  .contact-button {
+    width: 100%;
+    max-width: 420px;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+/* 달력 섹션 */
+.invitation-calendar {
+  padding: 18px 20px 0 20px;
+}
+.calendar-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+/* 사용자 요청: 전체 날짜/시간/선 텍스트 스타일 */
+.calendar-fulldate {
+  font-family: 'Noto Sans JP', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  color: #5a4a42;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.calendar-time {
+  font-size: 13px;
+  color: #7a6a62;
+  margin-top: 2px;
+}
+.calendar-line {
+  font-size: 14px;
+  color: #d4a574;
+  margin-left: 8px;
+}
+.calendar-line {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.calendar-line hr {
+  display: block;
+  border: none;
+  height: 1px;
+  background: #bababa;
+  width: 100%;
+  max-width: 320px;
+  margin: 8px 0;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03) inset;
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.weekday {
+  font-size: 12px;
+  color: #999;
+  text-align: center;
+}
+.calendar-cell {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #555;
+  border-radius: 50px;
+}
+.calendar-cell.selected {
+  background: linear-gradient(135deg, #d4a574, #e8c9a3);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(212,165,116,0.25);
+}
+
+@media (max-width: 480px) {
+  .calendar-cell { min-height: 32px; }
+}
+
+/* 카운트다운 */
+.invitation-countdown {
+  padding: 18px 20px 28px 20px;
+  text-align: center;
+}
+.countdown-boxes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.countdown-box {
+  width: 86px;
+  height: 86px;
+  background: #fff8f2;
+  border: 2px solid #e6caa7;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+.countdown-box .count {
+  font-size: 26px;
+  font-weight: 700;
+  color: #5a4a42;
+}
+.countdown-box .label {
+  font-size: 12px;
+  color: #999;
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+.countdown-sep {
+  font-size: 26px;
+  color: #d4a574;
+  font-weight: 700;
+}
+.countdown-note {
+  margin-top: 12px;
+  font-size: 16px;
+  color: #5a4a42;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .countdown-box { width: 68px; height: 68px; }
+  .countdown-box .count { font-size: 20px; }
+  .countdown-sep { font-size: 20px; }
+}
+
+.countdown-box.done {
+  background: linear-gradient(135deg, #f0f0f0, #faf8f6);
+  border-color: #d0cfcf;
+  color: #777;
+}
+
+/* 갤러리 섹션 */
+.invitation-gallery {
+  padding: 18px 20px 26px 20px;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.gallery-item {
+  overflow: hidden;
+  border-radius: 8px;
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 200ms ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.03);
+}
+.gallery-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+.gallery-button {
+  background: #fff8f2;
+  border: 1px solid #e6caa7;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #5a4a42;
+  cursor: pointer;
+}
+.gallery-button:hover {
+  background: #fff4e8;
+}
+
+@media (min-width: 480px) {
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* 오시는 길 - 지도 섹션 */
+.invitation-map-section {
+  padding: 18px 20px;
+  text-align: center;
+}
+.invitation-map-section h3 {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  color: #5a4a42;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+.map-info {
+  margin-bottom: 14px;
+}
+.venue-name {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  color: #5a4a42;
+  font-weight: 600;
+}
+.venue-address {
+  margin: 0;
+  font-size: 13px;
+  color: #999;
+  line-height: 1.6;
+}
+.map-container {
+  margin-top: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* 시 섹션 */
+.invitation-poem {
+  margin: 30px 0 25px 0;
+  padding: 25px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+}
+
+.invitation-poem p {
+  margin: 0 0 12px 0;
+  font-size: 15px;
+  color: #5a4a42;
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+.invitation-poem .poet {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #999;
+  font-style: italic;
+}
+
+/* INVITATION 섹션 */
+.invitation-section {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.invitation-section h3 {
+  margin: 0 0 15px 0;
+  font-size: 18px;
+  color: #5a4a42;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.invitation-subtitle {
+  margin: 0 0 20px 0;
+  font-size: 16px;
+  color: #5a4a42;
+  font-weight: 500;
+}
+
+.invitation-text {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+  line-height: 2;
+  font-weight: 400;
+}
+
+/* 푸터 섹션 */
+.invitation-footer {
+  background: #f9f9f9;
+  padding: 20px;
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  border-top: 1px solid #eee;
+}
+
+.invitation-footer p {
+  margin: 0;
+}
+
+/* 모바일 반응형 */
+@media (max-width: 480px) {
+  .invitation-container {
+    margin: 10px;
+    border-radius: 8px;
+  }
+
+  .invitation-date-section {
+    padding: 30px 15px 10px 15px;
+  }
+
+  .invitation-date-section h2 {
+    font-size: 32px;
+  }
+
+  .invitation-main {
+    padding: 20px 15px;
   }
 }
 
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
-}
